@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For my honypie</title>
+<meta name="claude:search" content="A pink New Year countdown to 2027 with a sealed love-letter style envelope. It unlocks at midnight on the viewer's clock, with fireworks and floating petals.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600&display=swap">
+<style>
+:root{--ink:#7a2348;--rose:#d9487f;--blush:#ffd9e6;--cream:#fff8f3;--gold:#c99a5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:var(--ink);font-family:Quicksand,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#fff4f8,#ffd3e3 45%,#f7a8c6 100%) fixed;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#petals{z-index:0}#fire{z-index:4}
+canvas{height:100lvh}
+body:has(.veil:not([hidden])) #fire{opacity:.45}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));gap:clamp(12px,2.6vh,24px)}
+h1{font:400 clamp(2.6rem,13vw,5.5rem)/1.1 'Great Vibes',cursive;text-shadow:0 2px 0 #fff,0 0 24px #fff}
+.sub{font:italic 500 1.25rem 'Cormorant Garamond',serif}
+</style>
+<canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="fire" aria-hidden="true"></canvas>
+<main>
+<header>
+</header>
+
+<style>
+.clock{display:flex;justify-content:center;gap:clamp(6px,2.5vw,18px);width:100%;max-width:520px}
+.unit{flex:1;min-width:0;max-width:118px;padding:14px 0 10px;border-radius:999px 999px 24px 24px;background:rgba(255,255,255,.55);border:1px solid #fff;box-shadow:0 10px 30px rgba(190,50,110,.18);backdrop-filter:blur(8px)}
+.unit b{display:block;font:600 clamp(2.2rem,9vw,3.5rem)/1.2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums}
+.unit span{font-size:.75rem;color:var(--rose)}
+[hidden]{display:none!important}
+</style>
+<div class="clock" id="clock" role="timer">
+<div class="unit" id="dbox" hidden><b id="d">00</b><span>days</span></div>
+<div class="unit"><b id="h">00</b><span>hours</span></div>
+<div class="unit"><b id="m">00</b><span>minutes</span></div>
+<div class="unit"><b id="s">00</b><span>seconds</span></div>
+</div>
+
+<style>
+.env{position:relative;flex:none;width:min(360px,86vw,42vh);min-width:220px;aspect-ratio:3/2;margin-top:clamp(12px,4vh,34px);perspective:900px;filter:drop-shadow(0 16px 22px rgba(170,40,100,.3));animation:float 4s ease-in-out infinite}
+.env i{position:absolute;inset:0;border-radius:12px}
+.back{background:#e9779f}
+.paper{left:7%!important;right:7%!important;top:8%!important;bottom:6%!important;background:var(--cream);transition:transform .9s .7s;display:flex;justify-content:center;padding-top:12px;font:400 1.7rem 'Great Vibes',cursive;font-style:normal}
+.front{background:linear-gradient(#ffc1d6,#ffadc9);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.fold{background:#ffb7d0;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap{bottom:38%!important;background:linear-gradient(#f58fb3,#ffa9c6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:2}
+.seal{position:absolute;left:50%;top:60%;width:64px;height:64px;margin:-32px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#e8649a,#a81e56);box-shadow:inset 0 0 0 5px rgba(255,255,255,.18),0 3px 8px rgba(100,0,50,.4);color:#ffe3ee;font-size:30px;line-height:62px;transition:opacity .3s,transform .3s}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .paper{transform:translateY(-32%)}
+.open .seal{opacity:0;transform:scale(1.6)}
+.shake{animation:shake .5s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.hint{font:italic 500 1.2rem 'Cormorant Garamond',serif;min-height:1.6em}
+.peek{font-size:.85rem;text-decoration:underline;text-underline-offset:4px;padding:12px 16px;min-height:44px}
+@media (min-width:700px){.env{width:min(380px,46vh)}.hint{font-size:1.35rem}}
+</style>
+<button class="env" id="env" aria-label="Sealed letter">
+<i class="back"></i><i class="paper">for you ♡</i><i class="front"></i><i class="fold"></i><i class="flap"></i>
+<span class="seal">♥</span>
+</button>
+<p class="hint" id="hint" aria-live="polite">Sealed until midnight 🎀</p>
+ <!--<button class="peek" id="peek">show the real letter (temporary)</button> -->
+</main>
+
+<style>
+.veil{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:rgba(122,35,72,.45);backdrop-filter:blur(5px)}
+.letter{width:min(480px,100%);max-height:100%;overscroll-behavior:contain;overflow:auto;background:var(--cream);border-radius:18px;padding:26px 22px;box-shadow:0 30px 60px rgba(80,0,40,.4);outline:1px solid var(--gold);outline-offset:-10px;font:500 clamp(1.1rem,4.6vw,1.25rem)/1.55 'Cormorant Garamond',serif;animation:rise .9s ease-out}
+.letter h2{font:400 2.5rem 'Great Vibes',cursive;color:var(--rose)}
+.letter p{margin:12px 0}
+.letter .sign{font:400 1.9rem 'Great Vibes',cursive;text-align:right}
+.close{display:block;margin:8px auto 0;min-height:44px;padding:10px 28px;border-radius:99px;background:var(--blush);font:600 .9rem Quicksand,sans-serif}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}}
+</style>
+<div class="veil" id="veil" hidden>
+<article class="letter" role="dialog" aria-modal="true" aria-labelledby="lh">
+<h2 id="lh"></h2>
+<div id="body"></div>
+<button class="close" id="close">fold it back ♡</button>
+</article>
+</div>
+
+<template id="real">
+<p>Happy New Year, Ely! ❤️</p>
+<p>I don't think I'll ever get tired of saying how grateful I am that I met you. If there's one thing I'm especially thankful for this year, it's having you in my life po. You've become someone I can't imagine not having in my days.</p>
+<p>Hon, I hope this year will be kinder to us specialy to you po. I hope you get to experience the happiness, peace, and lahat ng magagandang bagay hon. I hope you never forget how precious you are, especially on days when things get a little heavy. I want to be someone you can run to, someone you can be yourself around, and someone who makes you feel safe enough to show every part of you.</p>
+<p>I look forward to all the little things with you honypieee, the random conversations, our simple dates, our laughs, and even the quiet moments. Sana patuloy tayong mag-grow, matuto, and become better individuals while loving each other along the way hon.</p>
+<p>And above everything, I pray na mas mapalapit pa tayo kay God. May He continue to guide us, strengthen us, and teach us.</p>
+<p>I don't know everything that awaits us, hon, but I want you to know that I'm looking forward to discovering it with you. I want more ordinary days that become special simply because I'm spending them with you.</p>
+<p>Thank you for being part of my life, thank you kasi ikaw Ely. I'm always praying for you, rooting for you, and wishing the best for hon.</p>
+<p>Next year ulit and sa mga susunod pang year, hon. ILOVEYOUSOMUCH ELY!.</p>
+<p>God bless you always, Honypieee. ❤️</p>
+<p class="sign">Yours, always. hehe</p>
+</template>
+
+<script>
+const $=id=>document.getElementById(id);
+const SHOW_REAL=false; // true lets a preview button show the real letter early
+const target=new Date(2027,0,1,0,0,0).getTime();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let arrived=false,preview=false,timers=[];
+
+function show(){
+  $('lh').textContent=preview&&!SHOW_REAL?'Just a little peek…':'To my Honypie,';
+  $('body').innerHTML=preview&&!SHOW_REAL?'<p>This is how your letter will open. The real words are waiting for midnight. ♡</p>':$('real').innerHTML;
+  $('veil').hidden=false;$('close').focus({preventScroll:true});document.querySelector('.letter').scrollTop=0;
+}
+function openLetter(){
+  timers.forEach(clearTimeout);
+  $('env').classList.add('open');
+  show_off();
+  timers=[setTimeout(show,calm?0:1800)];
+}
+$('close').onclick=()=>{$('veil').hidden=true;if(preview){preview=false;if(!arrived){$('env').classList.remove('open');clearInterval(loop);rockets=[]}}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('veil').hidden)$('close').click()});
+$('env').onclick=()=>{
+  if(arrived){preview=false;openLetter();return}
+  const el=$('env');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+  $('hint').textContent='Not yet, Honypieee.♡';
+};
+if($('peek'))$('peek').onclick=()=>{preview=true;openLetter()};
+
+function tick(){
+  const left=Math.max(0,Math.ceil((target-Date.now())/1000));
+  const v={d:Math.floor(left/86400),h:Math.floor(left/3600)%24,m:Math.floor(left/60)%60,s:left%60};
+  for(const k in v)$(k).textContent=String(v[k]).padStart(2,'0');
+  $('dbox').hidden=!v.d;
+  if(!left&&!arrived){
+    arrived=true;preview=false;$('veil').hidden=true;
+    $('clock').hidden=true;
+    $('hint').textContent='Your letter is open. Tap it to read again ♡';
+    openLetter();
+  }
+}
+
+const P=$('petals').getContext('2d'),F=$('fire').getContext('2d');
+let W,H,sparks=[];
+function size(){W=innerWidth;H=innerHeight;for(const c of[P,F]){c.canvas.width=W*devicePixelRatio;c.canvas.height=H*devicePixelRatio;c.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}}
+size();addEventListener('resize',size);
+const petals=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:4+Math.random()*7,v:.2+Math.random()*.6,p:Math.random()*7,heart:Math.random()<.25}));
+const COLORS=['#ffffff','#ff2f86','#ffc247','#d6147a','#ff7fb8','#b95cff'];
+let rockets=[];
+const pick=()=>COLORS[Math.random()*COLORS.length|0];
+function explode(x,y){
+  const c=pick(),c2=pick(),n=W<600?56:90,power=Math.min(5.2,Math.max(3.2,W/110));
+  for(let j=0;j<n;j++){
+    const a=j/n*6.283,ring=j%3?1:.55,v=power*ring*(.75+Math.random()*.35);
+    sparks.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:1,fade:.01+Math.random()*.008,c:ring<1?c2:c});
+  }
+}
+function launch(wait){
+  const x=W*(.12+Math.random()*.76),top=H*(.08+Math.random()*.34);
+  rockets.push({x,y:H+10,top,v:(H-top)/48,c:pick(),wait});
+}
+function volley(n){if(!calm)for(let i=0;i<n;i++)launch(i*11)}
+function show_off(){
+  volley(7);
+  clearInterval(loop);
+  loop=setInterval(()=>{
+    if(!arrived&&$('veil').hidden&&!$('env').classList.contains('open'))return clearInterval(loop);
+    if(!document.hidden)volley(Math.random()<.35?2:1);
+  },900);
+}
+let loop;
+addEventListener('pointerdown',e=>{
+  if(!calm&&(arrived||preview)&&!e.target.closest('button,.letter'))explode(e.clientX,e.clientY);
+});
+function draw(t){
+  P.clearRect(0,0,W,H);
+  for(const q of petals){
+    q.y+=q.v/H;if(q.y>1.05){q.y=-.05;q.x=Math.random()}
+    const x=q.x*W+Math.sin(t/1200+q.p)*24,y=q.y*H;
+    if(q.heart){P.fillStyle='rgba(217,72,127,.55)';P.font=q.r*2+'px serif';P.fillText('♥',x,y)}
+    else{P.fillStyle='rgba(255,255,255,.75)';P.beginPath();P.ellipse(x,y,q.r,q.r*.55,t/900+q.p,0,6.283);P.fill()}
+  }
+  F.clearRect(0,0,W,H);
+  rockets=rockets.filter(r=>{
+    if(r.wait-->0)return true;
+    r.y-=r.v;
+    F.strokeStyle=r.c;F.lineWidth=3;F.beginPath();F.moveTo(r.x,r.y);F.lineTo(r.x,r.y+22);F.stroke();
+    if(r.y>r.top)return true;
+    explode(r.x,r.y);return false;
+  });
+  sparks=sparks.filter(k=>k.life>0);
+  F.lineCap='round';F.lineWidth=2.8;
+  for(const k of sparks){
+    k.x+=k.dx;k.y+=k.dy;k.dy+=.045;k.dx*=.965;k.dy*=.965;k.life-=k.fade;
+    F.globalAlpha=Math.max(0,k.life);F.strokeStyle=k.c;F.beginPath();F.moveTo(k.x,k.y);F.lineTo(k.x-k.dx*3,k.y-k.dy*3);F.stroke();
+  }
+  F.globalAlpha=1;
+  if(!calm)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+tick();setInterval(tick,250);
+</script>
+</body>
+</html>
